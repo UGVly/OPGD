@@ -1,5 +1,7 @@
 # OPGD
 
+[Project page](https://ugvly.github.io/OPGD/) · [Paper (PDF)](src/paper.pdf)
+
 **On-Policy Gradient Distillation** — veRL-based implementation of the paper
 *"Step Ahead, Distill Back: One-Step RL-Guided On-Policy Distillation"*
 (Zhou Jiang, Ruotian Peng, Haoquan Zhang, Yandong Wen, Zhen Liu).
