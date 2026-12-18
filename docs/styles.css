@@ -185,7 +185,7 @@ header h1 {
 
 .highlights {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.24fr 0.86fr 1fr 0.9fr;
   gap: 1px;
   margin-block: 0 12px;
   padding: 0;
@@ -212,7 +212,7 @@ header h1 {
   display: block;
   margin-bottom: 8px;
   color: #246f9f;
-  font: bold clamp(1.35rem, 2.4vw, 1.45rem)/1.15 Georgia, serif;
+  font: bold clamp(1.2rem, 2.13vw, 1.3rem)/1.15 Georgia, serif;
   letter-spacing: -0.02em;
 }
 
