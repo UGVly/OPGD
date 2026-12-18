@@ -48,26 +48,26 @@
     <ul class="highlights" aria-label="Research highlights">
       <li>
         <a href="#method">
-          <strong>Token-level advantages</strong>
-          Each token’s advantage is the signed change in its log probability after one virtual RL step.
+          <strong>Token-level<br> advantages</strong>
+          OPGD needs no external teacher, value model, or extra samples.
+        </a>
+      </li>
+      <li>
+        <a href="#gradient">
+          <strong>First-order<br> alignment</strong>
+          The empirical Fisher reweights the outcome gradient without opposing it.
         </a>
       </li>
       <li>
         <a href="#results">
-          <strong>+9.2 points</strong>
-          Within 100 updates, <span class="nowrap">Qwen3-4B</span> reaches 46.8% math Pass@1 vs. 37.6% for GRPO.
+          <strong>100 vs. 500<br> updates</strong>
+          On <span class="nowrap">Qwen3-4B</span>, OPGD achieves higher mean math Pass@1 than GRPO.
         </a>
       </li>
       <li>
         <a href="#other-models">
-          <strong>Across models</strong>
-          Math Pass@1 gains over GRPO reach 9.4 points on <span class="nowrap">Qwen3-8B</span> and 3.6 on <span class="nowrap">OLMo 3 7B</span> Instruct.
-        </a>
-      </li>
-      <li>
-        <a href="#learning-speed">
-          <strong>30–40 updates</strong>
-          <span class="nowrap">Qwen3-4B</span> matches GRPO’s <span class="nowrap">100-update</span> Pass@1 on all three code benchmarks.
+          <strong>Across tasks<br> and models</strong>
+          Gains extend to code generation, <span class="nowrap">Qwen3-8B</span>, and <span class="nowrap">OLMo 3 7B</span> Instruct.
         </a>
       </li>
     </ul>

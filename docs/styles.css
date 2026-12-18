@@ -185,7 +185,7 @@ header h1 {
 
 .highlights {
   display: grid;
-  grid-template-columns: 1.24fr 0.86fr 1fr 0.9fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   margin-block: 0 12px;
   padding: 0;
@@ -199,20 +199,20 @@ header h1 {
 .highlights a {
   display: block;
   height: 100%;
-  padding: 16px;
+  padding: 18px;
   background: #fff;
   color: #505e6a;
   font-size: 0.92rem;
   line-height: 1.5;
   text-decoration: none;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .highlights strong {
   display: block;
   margin-bottom: 8px;
   color: #246f9f;
-  font: bold clamp(1.2rem, 2.13vw, 1.3rem)/1.15 Georgia, serif;
+  font: bold 1.45rem/1.1 Georgia, serif;
   letter-spacing: -0.02em;
 }
 
