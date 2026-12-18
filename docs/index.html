@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Step Ahead, Distill Back: One-Step RL-Guided On-Policy Distillation</title>
-  <meta name="description" content="On-Policy Gradient Distillation (OPGD) turns answer rewards into token-level advantages with one virtual RL step. On four math benchmarks, Qwen3-4B reaches 46.8% mean Pass@1 within 100 updates.">
+  <meta name="description" content="On-Policy Gradient Distillation (OPGD) turns sequence-level rewards into token-level advantages with one virtual RL step. On four math benchmarks, Qwen3-4B reaches 46.8% mean Pass@1 within 100 updates.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
@@ -13,6 +13,7 @@
   <header>
     <h1>Step Ahead, Distill Back</h1>
     <p class="subtitle">One-Step RL-Guided On-Policy Distillation</p>
+    <p class="venue">ICLR 2027</p>
 
     <div class="authors">
       <span>Zhou Jiang<sup>1</sup>,</span>
@@ -38,7 +39,7 @@
 
   <main id="project">
     <p class="summary">
-      <strong>On-Policy Gradient Distillation (OPGD)</strong> turns answer-level rewards into token-level advantages with one virtual reinforcement learning step.
+      <strong>On-Policy Gradient Distillation (OPGD)</strong> turns sequence-level rewards into token-level advantages with one virtual reinforcement learning step.
     </p>
     <figure class="teaser">
       <img class="figure-full" src="assets/figures/method_comparison.svg" width="1100" height="344" alt="GRPO assigns one advantage per answer. OPD scores tokens with a separate teacher. OPGD builds a temporary teacher from the model’s own answers.">
