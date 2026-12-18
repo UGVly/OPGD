@@ -1,6 +1,6 @@
-# OPGD
+# OPGD (ICLR 2027)
 
-[Project page](https://ugvly.github.io/OPGD/) · [Paper (PDF)](src/paper.pdf)
+[Project page](https://ugvly.github.io/OPGD/) · [Paper (PDF)](src/paper.pdf) · [Citation](#citation)
 
 **On-Policy Gradient Distillation** — veRL-based implementation of the paper
 *"Step Ahead, Distill Back: One-Step RL-Guided On-Policy Distillation"*
@@ -210,3 +210,15 @@ diagnostic batch snapshots without enabling an entropy trick, for example with
   AIME 2024/2025 and HMMT 2025.
 - Code: `code_eval/scripts/` runs HumanEval+/MBPP+ (`run_evalplus.sh`) and
   LiveCodeBench generation (`run_lcb_gen.sh`).
+
+## Citation
+
+```bibtex
+@inproceedings{jiang2027opgd,
+  title     = {{Step Ahead, Distill Back: One-Step RL-Guided On-Policy Distillation}},
+  author    = {Jiang, Zhou and Peng, Ruotian and
+               Zhang, Haoquan and Wen, Yandong and Liu, Zhen},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}
+```
