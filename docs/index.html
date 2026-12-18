@@ -38,13 +38,39 @@
 
   <main id="project">
     <p class="summary">
-      <strong>On-Policy Gradient Distillation (OPGD)</strong> uses one virtual reinforcement learning step to turn answer-level rewards into token-level feedback.
-      With a budget of 100 updates, OPGD improves Qwen3-4B’s mean Pass@1 over GRPO by <strong class="nowrap">9.2 percentage points</strong> across four math benchmarks.
+      <strong>On-Policy Gradient Distillation (OPGD)</strong> turns answer-level rewards into token-level feedback with one virtual reinforcement learning step.
     </p>
     <figure class="teaser">
       <img class="figure-full" src="assets/figures/method_comparison.svg" width="1100" height="344" alt="GRPO assigns one advantage per answer. OPD scores tokens with a separate teacher. OPGD builds a temporary teacher from the model’s own answers.">
       <figcaption>GRPO gives every token in an answer the same advantage. Standard on-policy distillation (OPD) scores each token with a separate teacher. In OPGD, <strong>the model is its own teacher, one step ahead.</strong></figcaption>
     </figure>
+
+    <ul class="highlights" aria-label="Research highlights">
+      <li>
+        <a href="#why">
+          <strong>Dense feedback</strong>
+          In <span class="nowrap">Qwen3-4B’s</span> first batch, 55.9% of tokens in groups with equal rewards get a nonzero advantage.
+        </a>
+      </li>
+      <li>
+        <a href="#results">
+          <strong>+9.2 points</strong>
+          Within 100 updates, <span class="nowrap">Qwen3-4B</span> reaches 46.8% math Pass@1 vs. 37.6% for GRPO.
+        </a>
+      </li>
+      <li>
+        <a href="#other-models">
+          <strong>Across models</strong>
+          Math Pass@1 gains over GRPO reach 9.4 points on <span class="nowrap">Qwen3-8B</span> and 3.6 on <span class="nowrap">OLMo 3 7B</span> Instruct.
+        </a>
+      </li>
+      <li>
+        <a href="#learning-speed">
+          <strong>30–40 updates</strong>
+          <span class="nowrap">Qwen3-4B</span> matches GRPO’s <span class="nowrap">100-update</span> Pass@1 on all three code benchmarks.
+        </a>
+      </li>
+    </ul>
 
     <section id="method">
       <div class="band">
@@ -150,7 +176,7 @@
           <figcaption>As the sampling budget grows to 32 attempts, the advantage of all-token OPGD over the 500-update GRPO checkpoint widens on both HMMT benchmarks. Their scores converge on AIME24 and AIME25.</figcaption>
         </figure>
 
-        <h3>Learning speed on math and code</h3>
+        <h3 id="learning-speed">Learning speed on math and code</h3>
         <p>On AIME, OPGD reaches its accuracy plateau within a few dozen updates. In separate runs on coding prompts, it matches GRPO’s 100-update Pass@1 by <strong>update 30 on MBPP+</strong> and <strong>update 40 on HumanEval+ and LiveCodeBench v6</strong>.</p>
         <figure class="fig-block">
           <img class="figure-full" src="assets/figures/learning_curves.svg" width="1100" height="300" alt="Pass@1 during Qwen3-4B training on math (AIME24 and AIME25) and, separately, code (HumanEval+, MBPP+ and LiveCodeBench v6).">

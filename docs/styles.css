@@ -1,7 +1,5 @@
 /* ==========================================================================
-   OPGD Project Page — Minimalist Academic Style
-   Monochromatic light canvas (#ffffff / #f5f5f5 / #222) so scientific figures
-   carry all visual color cleanly.
+   OPGD Project Page
    ========================================================================== */
 
 *, *::before, *::after {
@@ -62,7 +60,7 @@ p, figcaption {
 header {
   max-width: 820px;
   margin: 0 auto;
-  padding: 44px 20px 24px;
+  padding: 32px 20px 18px;
   text-align: center;
 }
 
@@ -83,7 +81,7 @@ header h1 {
 }
 
 .authors {
-  margin: 20px 0 6px;
+  margin: 16px 0 6px;
   font-size: 1em;
   color: #333333;
 }
@@ -116,7 +114,7 @@ header h1 {
 }
 
 .links {
-  margin-top: 22px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -156,22 +154,76 @@ header h1 {
   border-color: #999999;
 }
 
-/* ---------------- Teaser ---------------- */
+/* ---------------- Teaser and research highlights ---------------- */
 
 .summary {
   max-width: 800px;
   padding: 0 20px;
-  margin: 0 auto 22px;
+  margin: 0 auto 16px;
   font-size: 1.075rem;
   text-align: center;
   text-wrap: balance;
 }
 
+.teaser, .highlights {
+  width: calc(100% - 40px);
+  max-width: 920px;
+  margin-inline: auto;
+}
+
 .teaser {
-  max-width: 800px;
-  margin: 0 auto 12px;
-  padding: 0 20px;
+  margin-block: 0 16px;
   text-align: center;
+}
+
+.teaser figcaption {
+  max-width: 800px;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-block: 0 12px;
+  padding: 0;
+  border: 1px solid #d7e1e9;
+  border-radius: 8px;
+  overflow: hidden;
+  list-style: none;
+  background: #d7e1e9;
+}
+
+.highlights a {
+  display: block;
+  height: 100%;
+  padding: 16px;
+  background: #fff;
+  color: #505e6a;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+
+.highlights strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #246f9f;
+  font: bold clamp(1.35rem, 2.4vw, 1.45rem)/1.15 Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.highlights a:is(:hover, :focus-visible) {
+  background: #f5faff;
+  outline-offset: -3px;
+}
+
+.highlights a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
 .figure-full {
@@ -189,10 +241,6 @@ figcaption {
   color: #555555;
   line-height: 1.5;
   text-align: left;
-}
-
-.teaser figcaption {
-  text-align: center;
 }
 
 figcaption strong {
@@ -550,6 +598,12 @@ footer a {
 
 /* ---------------- Responsive ---------------- */
 
+@media (max-width: 900px) {
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
   header {
     padding: 32px 16px 18px;
@@ -574,13 +628,24 @@ footer a {
     padding: 9px 10px;
     font-size: 0.875rem;
   }
+  .teaser, .highlights {
+    width: calc(100% - 32px);
+  }
+  .highlights a {
+    padding: 14px 12px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .highlights strong {
+    margin-bottom: 6px;
+    font-size: min(4.8vw, 1.35rem);
+  }
   .summary {
     text-align: left;
     text-wrap: pretty;
     font-size: 1rem;
-    margin-bottom: 16px;
   }
-  .summary, .teaser, .content {
+  .summary, .content {
     padding-inline: 16px;
   }
   .band h2 {
@@ -616,6 +681,9 @@ footer a {
 }
 
 @media (max-width: 365px) {
+  .highlights a {
+    padding-inline: 9px;
+  }
   .results th, .results td {
     padding-inline: 3px;
     font-size: 0.75rem;
