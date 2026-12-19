@@ -39,18 +39,18 @@
 
   <main id="project">
     <p class="summary">
-      <strong>On-Policy Gradient Distillation (OPGD)</strong> turns sequence-level rewards into token-level advantages with one virtual reinforcement learning step.
+      <strong>On-Policy Gradient Distillation (OPGD)</strong> turns <span class="nowrap">sequence-level</span> rewards into <span class="nowrap">token-level</span> advantages.
     </p>
     <figure class="teaser">
       <img class="figure-full" src="assets/figures/method_comparison.svg" width="1100" height="344" alt="GRPO assigns one advantage per answer. OPD scores tokens with a separate teacher. OPGD builds a temporary teacher from the model’s own answers.">
-      <figcaption>GRPO gives every token in an answer the same advantage. Standard on-policy distillation (OPD) scores each token with a separate teacher. In OPGD, <strong>the model is its own teacher, one step ahead.</strong></figcaption>
+      <figcaption>One virtual RL step turns the model into <strong>its own teacher.</strong></figcaption>
     </figure>
 
     <ul class="highlights" aria-label="Research highlights">
       <li>
         <a href="#method">
           <strong>Token-level<br> advantages</strong>
-          OPGD needs no external teacher, value model, or extra samples.
+          No external teacher, value model, or extra samples.
         </a>
       </li>
       <li>
@@ -78,11 +78,10 @@
         <h2>How OPGD works</h2>
       </div>
       <div class="content">
-        <p>The model samples several answers per prompt. A verifier scores them, and we compare rewards within each group. OPGD reuses this batch to build the teacher and train the model.</p>
         <ol class="steps">
-          <li><strong>Step ahead.</strong> Save the model weights and token log probabilities. Take one temporary SGD step along the reward gradient with step size <span class="nowrap">α = 0.1</span>.</li>
+          <li><strong>Step ahead.</strong> Verify sampled answers and take one virtual GRPO step with SGD (<span class="nowrap">α = 0.1</span>).</li>
           <li>
-            <strong>Score each token.</strong> For token <i>x</i> with prefix <i>c</i>, the change in log probability gives its signed advantage <i>d</i>.
+            <strong>Score each token.</strong> Its advantage <i>d</i> is the change in log probability.
             <div class="formula">
               <math aria-label="The advantage of token x given prefix c is its log probability under the teacher">
                 <mi>d</mi><mo>=</mo>
@@ -95,12 +94,12 @@
               </math>
             </div>
           </li>
-          <li><strong>Distill back.</strong> Restore the original weights. Use the token advantages as fixed weights for a single AdamW update on the same answers. No extra rollouts or value model are needed.</li>
+          <li><strong>Distill back.</strong> Restore the weights. Take one AdamW step on the same answers with fixed token advantages.</li>
         </ol>
 
         <figure class="fig-block">
           <img class="figure-full" src="assets/figures/target_fragment.svg" width="1100" height="112" alt="In “the function is symmetric about x = π/2, but not symmetric about the origin,” the first occurrence is red and the second blue.">
-          <figcaption>GRPO assigns both uses of <em>symmetric</em> zero advantage. The virtual step changes their log probabilities in opposite directions (<strong>−0.021</strong> and <strong>+0.037</strong>).</figcaption>
+          <figcaption>GRPO gives both uses of <em>symmetric</em> zero advantage. OPGD assigns <strong>−0.021</strong> and <strong>+0.037</strong>.</figcaption>
         </figure>
       </div>
     </section>
@@ -111,22 +110,21 @@
       </div>
       <div class="content">
         <h3>Feedback across prompts</h3>
-        <p>When all answers to a prompt earn the same reward, that prompt contributes no GRPO gradient. How can the two uses of <em>symmetric</em> still get different scores?</p>
-        <p>The virtual step uses the reward gradient of the entire batch. To first order, a token’s advantage depends on how its log-probability gradient aligns with that shared direction. Different contexts can reverse the sign.</p>
+        <p>When a prompt’s answers all earn the same reward, GRPO gives them zero advantage. OPGD draws feedback from other prompts in the batch.</p>
         <figure class="fig-block fig-narrow">
           <img class="figure-full" src="assets/figures/zero_variance.svg" width="1100" height="290" alt="In the first batch, 24.3% of tokens came from all-correct groups and 14.1% from all-incorrect groups.">
-          <figcaption>About 38% of tokens in the first Qwen3-4B math batch came from prompts with uniform rewards. Of those tokens, <strong>55.9%</strong> received a nonzero OPGD advantage.</figcaption>
+          <figcaption>In Qwen3-4B’s first math batch, <strong>55.9%</strong> of tokens from uniform-reward prompts received a nonzero OPGD advantage.</figcaption>
         </figure>
 
         <h3 id="gradient">How distillation changes the gradient</h3>
-        <p>To first order, the empirical Fisher matrix reweights the reward gradient toward directions that change token log probabilities most. We compare GRPO and OPGD on Qwen3-4B’s first math batch at identical model weights.</p>
+        <p>To first order, the empirical Fisher matrix favors directions that change token log probabilities most.</p>
         <figure class="fig-block">
           <img class="figure-full" src="assets/figures/gradient_structure.svg" width="1100" height="330" alt="OPGD concentrates gradient energy in fewer singular directions and lowers estimated spectral entropy in every layer group.">
-          <figcaption><strong>Energy concentration.</strong> Across 253 gradient matrices, the median share of energy in the top 16 singular directions rises from about 50% with GRPO to over 75% with OPGD.</figcaption>
+          <figcaption>Across 253 gradient matrices, the median energy share of the top 16 singular directions rises from <strong>~50% with GRPO</strong> to <strong>over 75% with OPGD</strong>.</figcaption>
         </figure>
         <figure class="fig-block">
           <img class="figure-full gradient-panels" src="assets/figures/gradient_appendix.svg" width="1100" height="580" alt="OPGD increases the leading direction’s energy share and lowers spectral entropy. Fewer gradient coordinates exceed the fixed threshold. Dashed lines in (b) and (c) mark medians across the 253 matrices.">
-          <figcaption><strong>Magnitude and direction.</strong> In all 36 transformer blocks and the embedding, OPGD gradients have smaller norms (e) and positive cosine similarity with GRPO (f). A pure rescaling would give a cosine of 1.</figcaption>
+          <figcaption>In all 36 blocks and the embedding, OPGD gradients have smaller norms (e) and positive cosine similarity with GRPO (f).</figcaption>
         </figure>
       </div>
     </section>
@@ -137,7 +135,7 @@
       </div>
       <div class="content">
         <h3>Mathematical reasoning</h3>
-        <p>Within 100 updates on DeepMath-103K, OPGD reaches <strong>46.8% mean Pass@1</strong>, exceeding the published 500-update GRPO checkpoint at 46.2%. Distilling only the 10% of tokens with the largest absolute advantages in each answer raises the mean to <strong>48.9%</strong>.</p>
+        <p>Distilling each answer’s top 10% of tokens by absolute advantage raises mean Pass@1 to <strong>48.9%</strong>.</p>
         <div class="table-wrap" role="region" aria-label="Math results by update budget" tabindex="0">
           <table class="results" aria-describedby="math-note">
             <caption>Mean scores (%) on AIME24, AIME25, HMMT-Feb25 and HMMT-Nov25</caption>
@@ -178,25 +176,23 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note" id="math-note">We estimate Pass@<i>k</i> from 32 samples per problem, selecting each run’s best checkpoint by mean AIME24 and AIME25 Pass@1 within budget. <sup>†</sup>Published checkpoint from <a href="https://arxiv.org/abs/2602.12125">Yang et al. (2026)</a>.</p>
+        <p class="table-note" id="math-note">32 samples per problem. Best checkpoint within budget by mean AIME24/25 Pass@1. <sup>†</sup>From <a href="https://arxiv.org/abs/2602.12125">Yang et al. (2026)</a>.</p>
 
         <figure class="fig-block">
           <img class="figure-full" src="assets/figures/passk.svg" width="1100" height="230" alt="Pass@1 through Pass@32 for all-token OPGD with 100 updates and the published GRPO checkpoint with 500 updates.">
-          <figcaption>As the sampling budget grows to 32 attempts, the advantage of all-token OPGD over the 500-update GRPO checkpoint widens on both HMMT benchmarks. Their scores converge on AIME24 and AIME25.</figcaption>
+          <figcaption>At larger <i>k</i>, OPGD pulls ahead of GRPO on HMMT. Their scores converge on AIME.</figcaption>
         </figure>
 
-        <h3 id="learning-speed">Learning speed on math and code</h3>
-        <p>On AIME, OPGD reaches its accuracy plateau within a few dozen updates. In separate runs on coding prompts, it matches GRPO’s 100-update Pass@1 by <strong>update 30 on MBPP+</strong> and <strong>update 40 on HumanEval+ and LiveCodeBench v6</strong>.</p>
+        <h3 id="learning-speed">Learning speed</h3>
         <figure class="fig-block">
           <img class="figure-full" src="assets/figures/learning_curves.svg" width="1100" height="300" alt="Pass@1 during Qwen3-4B training on math (AIME24 and AIME25) and, separately, code (HumanEval+, MBPP+ and LiveCodeBench v6).">
-          <figcaption>Panels (a–b) track math training with 32 samples per evaluation problem. Panels (c–e) track code training with four samples per problem.</figcaption>
+          <figcaption>In separate code training runs, OPGD matches GRPO’s 100-update Pass@1 in <strong>30 updates</strong> on MBPP+ and <strong>40</strong> on HumanEval+ and LiveCodeBench v6.</figcaption>
         </figure>
 
         <h3>Training cost</h3>
-        <p>The first OPGD update takes <strong>1.5× as long</strong> as GRPO’s (642 vs. 428 seconds). Over a full run, 100 OPGD updates outperform 200 GRPO updates on mean math Pass@1 while using fewer GPU-hours.</p>
         <figure class="fig-block">
           <img class="figure-full" src="assets/figures/training_cost.svg" width="1100" height="300" alt="First-update time by training stage and mean math Pass@1 against A800 GPU-hours for GRPO, DAPO and OPGD.">
-          <figcaption>OPGD uses <strong>250 A800 GPU-hours</strong> for 100 updates. GRPO uses 127 for 100 updates and 453 for 200. Estimates use first-update latency to normalize run times.</figcaption>
+          <figcaption>OPGD (100 updates) outperforms GRPO (200 updates) on mean math Pass@1 using <strong>250 vs. 453</strong> estimated A800 GPU-hours.</figcaption>
         </figure>
       </div>
     </section>
@@ -206,7 +202,7 @@
         <h2>Results on <span class="nowrap">Qwen3-8B</span> and <span class="nowrap">OLMo 3 7B Instruct</span></h2>
       </div>
       <div class="content">
-        <p>OPGD improves mean math Pass@1 over GRPO by <strong>9.4 percentage points on Qwen3-8B</strong> and <strong>3.6 points on OLMo</strong>.</p>
+        <p>OPGD beats GRPO on math Pass@1 by <strong>9.4 points</strong> on Qwen3-8B and <strong>3.6</strong> on OLMo.</p>
         <div class="table-wrap" role="region" aria-label="Accuracy across models and tasks" tabindex="0">
           <table class="results transfer-results" aria-describedby="transfer-note">
             <caption>Mean accuracy (%) after 100 updates on math problems</caption>
@@ -254,7 +250,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note" id="transfer-note">We evaluate transfer from math to code generation. On three code benchmarks, OPGD improves Qwen3-8B’s mean Pass@1 over GRPO by <strong>1.7 points</strong>. <a href="output/pdf/opgd.pdf#page=20">Per-benchmark results</a></p>
+        <p class="table-note" id="transfer-note">Without code training, Qwen3-8B gains <strong>1.7 points</strong> over GRPO on code Pass@1. <a href="output/pdf/opgd.pdf#page=20">Per-benchmark results</a></p>
       </div>
     </section>
 
